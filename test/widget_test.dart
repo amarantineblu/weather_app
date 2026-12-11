@@ -5,8 +5,7 @@ void main() {
   testWidgets('Preloader Page renders', (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
     await tester.pump(); // initial frame
-    await tester.pump(const Duration(seconds: 2));
-    expect(find.text('Preloader Page'), findsOneWidget);
+    expect(find.text('Nimbus'), findsOneWidget);
   });
 
   testWidgets('Renders Home Page', (WidgetTester tester) async {

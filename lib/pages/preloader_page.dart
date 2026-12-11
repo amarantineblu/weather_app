@@ -2,7 +2,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:weather_app/pages/hidden_drawer_page.dart';
-import 'package:weather_app/utils/constants/colors.dart';
 
 class PreloaderPage extends StatefulWidget {
   const PreloaderPage({super.key});
@@ -16,9 +15,10 @@ class _PreloaderPageState extends State<PreloaderPage> {
   void initState() {
     super.initState();
     Future.delayed(Duration(seconds: 2), () {
+      if (!mounted) return;
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => buildHiddenDrawer()),
+        MaterialPageRoute(builder: (context) => const HiddenDrawerPage()),
       );
     });
   }
@@ -26,25 +26,26 @@ class _PreloaderPageState extends State<PreloaderPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: TColors.primaryColor,
-      // scaffoldBackgroundColor: primaryColor,
-      body: Container(
-        child: Center(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.cloud, size: 48, color: Colors.white),
-              SizedBox(width: 16),
-              Text(
-                "Preloader Page",
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
+      backgroundColor: const Color(0xFF172A4D),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 84,
+              height: 84,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(28),
               ),
-            ],
-          ),
+              child: const Icon(Icons.cloud_rounded, size: 50, color: Color(0xFF5B8DEF)),
+            ),
+            const SizedBox(height: 18),
+            const Text(
+              'Nimbus',
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: Colors.white),
+            ),
+          ],
         ),
       ),
     );
