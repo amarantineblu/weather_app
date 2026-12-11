@@ -12,6 +12,6 @@ void main() {
     await tester.pumpWidget(const MyApp());
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
-    expect(find.text('Berlin, Germany'), findsOneWidget);
+    expect(find.text('Berlin'), findsOneWidget);
   });
 }

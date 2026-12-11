@@ -1,5 +1,7 @@
 // ignore_for_file: avoid_unnecessary_containers, use_build_context_synchronously
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:weather_app/pages/hidden_drawer_page.dart';
 
@@ -11,16 +13,24 @@ class PreloaderPage extends StatefulWidget {
 }
 
 class _PreloaderPageState extends State<PreloaderPage> {
+  Timer? _navigationTimer;
+
   @override
   void initState() {
     super.initState();
-    Future.delayed(Duration(seconds: 2), () {
+    _navigationTimer = Timer(const Duration(seconds: 2), () {
       if (!mounted) return;
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => const HiddenDrawerPage()),
       );
     });
+  }
+
+  @override
+  void dispose() {
+    _navigationTimer?.cancel();
+    super.dispose();
   }
 
   @override
@@ -38,12 +48,20 @@ class _PreloaderPageState extends State<PreloaderPage> {
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(28),
               ),
-              child: const Icon(Icons.cloud_rounded, size: 50, color: Color(0xFF5B8DEF)),
+              child: const Icon(
+                Icons.cloud_rounded,
+                size: 50,
+                color: Color(0xFF5B8DEF),
+              ),
             ),
             const SizedBox(height: 18),
             const Text(
               'Nimbus',
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: Colors.white),
+              style: TextStyle(
+                fontSize: 28,
+                fontWeight: FontWeight.w800,
+                color: Colors.white,
+              ),
             ),
           ],
         ),
